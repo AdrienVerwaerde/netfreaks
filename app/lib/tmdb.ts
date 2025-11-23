@@ -104,9 +104,19 @@ export async function getMovieDetails(movieId: number): Promise<MovieDetails> {
   return fetchFromTMDB<MovieDetails>(`/movie/${movieId}`);
 }
 
+// Get one featured movie
 export async function getFeaturedMovie(): Promise<MovieDetails> {
   const movieId = 803796;
   return getMovieDetails(movieId);
+}
+
+// Get multiple featured movies
+export async function getFeaturedMovies(): Promise<MovieDetails[]> {
+  const movieIds = [329, 157336, 1893, 803796, 5915];
+
+  const movies = await Promise.all(movieIds.map((id) => getMovieDetails(id)));
+
+  return movies;
 }
 
 // Get movie credits

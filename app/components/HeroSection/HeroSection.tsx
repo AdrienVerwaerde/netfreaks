@@ -2,29 +2,32 @@
 
 import Image from "next/image";
 import { MovieDetails } from "../../types/tmdb";
-import { getBackdropUrl } from "../../lib/tmdb";
+import { getPosterUrl } from "../../lib/tmdb";
 import { useRouter } from "next/navigation";
 import Button from "../Buttons/Button";
 
 interface HeroProps {
-  movie: MovieDetails;
+  movies: MovieDetails[];
 }
 
-export default function HeroSection({ movie }: HeroProps) {
+export default function HeroSection({ movies }: HeroProps) {
   const router = useRouter();
 
   return (
     <section className="relative h-[80vh] w-full">
       {/* Background Image */}
-      <div className="absolute inset-0 w-full">
-        <Image
-          src={getBackdropUrl(movie.backdrop_path, "original")}
-          alt={movie.title}
-          fill
-          priority
-          className="object-cover"
-          quality={100}
-        />
+      <div className="absolute inset-0 opacity-50 w-full grid grid-cols-5">
+        {movies.map((movie) => (
+          <div key={movie.id} className="relative h-full">
+            <Image
+              src={getPosterUrl(movie.poster_path)}
+              alt={movie.title}
+              fill
+              priority
+              className="object-cover"
+            />
+          </div>
+        ))}
       </div>
 
       {/* Content */}

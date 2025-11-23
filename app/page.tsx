@@ -1,6 +1,6 @@
 import NavBar from "./components/Header/NavBar";
 import HeroSection from "./components/HeroSection/HeroSection";
-import { getTrendingMovies, getPosterUrl, getFeaturedMovie } from "./lib/tmdb";
+import { getTrendingMovies, getPosterUrl, getFeaturedMovies } from "./lib/tmdb";
 import Image from "next/image";
 
 export default async function Home() {
@@ -12,7 +12,7 @@ export default async function Home() {
       {/* Hero Section*/}
       <section className="mb-12 w-full">
         <div className="w-full">
-          <HeroSection movie={await getFeaturedMovie()} />
+          <HeroSection movies={await getFeaturedMovies()} />
         </div>
       </section>
 
