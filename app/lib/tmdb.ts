@@ -112,7 +112,7 @@ export async function getFeaturedMovie(): Promise<MovieDetails> {
 
 // Get multiple featured movies
 export async function getFeaturedMovies(): Promise<MovieDetails[]> {
-  const movieIds = [329, 157336, 1893, 803796, 5915];
+  const movieIds = [329, 157336, 1892, 803796, 945961];
 
   const movies = await Promise.all(movieIds.map((id) => getMovieDetails(id)));
 

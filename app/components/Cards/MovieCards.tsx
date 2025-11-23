@@ -1,21 +1,19 @@
-import React from 'react'
+import { getPosterUrl } from "@/app/lib/tmdb";
+import { Movie } from "@/app/types/tmdb";
+import Image from "next/image";
 
-export default function MovieCards() {
-    return (
-        <div className="w-310px h-460px m-1.5rem position-relative border-radius-12px overflow-hidden border-none transition-all-0.4s-cubic-bezier-0.175-0.885-0-1-shadow-0px-13px-10px--7px-rgba-0-0-0-0.1">
-            <div>
-                <h3>{movie.Year}</h3>
-                <br></br>
-                <p>{plot}</p>
-            </div>
-            <div>
-                <img src={movie.Poster} alt={movie.Title} />
-            </div>
-            <div>
-                <span>{movie.Type}</span>
-                <h3>{movie.Title}</h3>
-            </div>
-        </div>
-    )
+export default function MovieCards({ movie }: { movie: Movie }) {
+  return (
+    <div key={movie.id} className="group cursor-pointer">
+      <div className="relative aspect-[2/3] overflow-hidden rounded-md">
+        <Image
+          src={getPosterUrl(movie.poster_path)}
+          alt={movie.title}
+          fill
+          className="object-cover transition-transform group-hover:scale-110"
+        />
+      </div>
+      <h3 className="mt-2 text-sm truncate">{movie.title}</h3>
+    </div>
+  );
 }
-

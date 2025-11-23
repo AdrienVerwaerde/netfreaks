@@ -1,9 +1,11 @@
+import Link from "next/link";
+
 export default function NavBar() {
   return (
-    <div className="w-full text-align-center px-12 py-4">
-      <h1 className="text-4xl font-bold my-8 font-var(--font-science-gothic)">
-        NETFREAKS
-      </h1>
+    <div className="w-full h-20 px-6 md:px-12 py-4 flex items-center justify-between">
+      <Link href="/" className="cursor-pointer hover:scale-102">
+        <img src="/logo.png" alt="Logo" width={150} />
+      </Link>
     </div>
   );
 }
