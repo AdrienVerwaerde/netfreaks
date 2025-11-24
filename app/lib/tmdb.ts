@@ -221,7 +221,6 @@ export const getBackdropUrl = (
   return getImageUrl(path, size);
 };
 
-// Helper to get profile image URL
 export function getProfileUrl(
   path: string | null,
   size: "w185" | "h632" | "original" = "w185"

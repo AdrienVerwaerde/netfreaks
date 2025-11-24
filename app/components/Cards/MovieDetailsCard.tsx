@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Star, Calendar, Clock, ArrowBigLeft, ArrowLeft } from "lucide-react";
+import { Star, Calendar, Clock } from "lucide-react";
 import { MovieDetails, CreditsResponse } from "@/app/types/tmdb";
 import { getBackdropUrl, getPosterUrl, getProfileUrl } from "@/app/lib/tmdb";
 import Button from "../Buttons/Button";
@@ -17,6 +17,9 @@ export default function MovieDetailsCard({
 }: MovieDetailsCardProps) {
   // Get main cast
   const mainCast = credits.cast.slice(0, 10);
+
+  // Get director
+  const director = credits.crew.find((person) => person.job === "Director");
 
   // Format runtime
   const minutes = movie.runtime ?? 0;
@@ -62,6 +65,15 @@ export default function MovieDetailsCard({
                 <h1 className="text-4xl md:text-5xl font-bold">
                   {movie.title}
                 </h1>
+                {/* Director */}
+                {director && (
+                  <p className="text-sm text-gray-400">
+                    Directed by{" "}
+                    <span className="text-cyan-500 text-sm">
+                      {director.name}
+                    </span>
+                  </p>
+                )}
                 {/* Meta Info */}
                 <div className="flex flex-wrap gap-4 text-sm text-gray-300">
                   {/* Rating */}
@@ -74,7 +86,6 @@ export default function MovieDetailsCard({
                       ({movie.vote_count.toLocaleString()} votes)
                     </span>
                   </div>
-
                   {/* Release Date */}
                   <div className="flex items-center gap-2">
                     <Calendar className="w-5 h-5" />
