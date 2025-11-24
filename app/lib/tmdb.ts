@@ -221,9 +221,11 @@ export const getBackdropUrl = (
   return getImageUrl(path, size);
 };
 
-export const getProfileUrl = (
+// Helper to get profile image URL
+export function getProfileUrl(
   path: string | null,
-  size: "w45" | "w185" | "h632" | "original" = "w185"
-): string => {
-  return getImageUrl(path, size);
-};
+  size: "w185" | "h632" | "original" = "w185"
+): string {
+  if (!path) return "/placeholder.png";
+  return `https://image.tmdb.org/t/p/${size}${path}`;
+}

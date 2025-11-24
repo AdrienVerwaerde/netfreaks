@@ -22,7 +22,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const variants = {
       primary:
         "bg-cyan-500 text-white hover:bg-cyan-600 drop-shadow-md cursor-pointer font-[ScienceGothic]",
-      secondary: "bg-turquoise-700 text-white hover:bg-turquoise-800",
+      secondary:
+        "cursor-pointer font-[ScienceGothic] text-white hover:scale-105 px-0!",
       danger: "bg-red-600 text-white hover:bg-red-700",
       ghost: "bg-transparent text-white hover:bg-white/10",
       outline:

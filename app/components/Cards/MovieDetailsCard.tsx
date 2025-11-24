@@ -1,0 +1,153 @@
+"use client";
+
+import Image from "next/image";
+import { Star, Calendar, Clock, ArrowBigLeft, ArrowLeft } from "lucide-react";
+import { MovieDetails, CreditsResponse } from "@/app/types/tmdb";
+import { getBackdropUrl, getPosterUrl, getProfileUrl } from "@/app/lib/tmdb";
+import Button from "../Buttons/Button";
+
+interface MovieDetailsCardProps {
+  movie: MovieDetails;
+  credits: CreditsResponse;
+}
+
+export default function MovieDetailsCard({
+  movie,
+  credits,
+}: MovieDetailsCardProps) {
+  // Get main cast
+  const mainCast = credits.cast.slice(0, 10);
+
+  // Format runtime
+  const minutes = movie.runtime ?? 0;
+
+  return (
+    <div className="relative min-h-screen">
+      {/* Backdrop Background */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src={getBackdropUrl(movie.backdrop_path)}
+          alt={movie.title}
+          fill
+          className="object-cover"
+          priority
+          quality={100}
+        />
+        {/* Dark overlay */}
+        <div className="absolute inset-0 bg-black/70" />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 container mx-auto px-4 md:px-12 py-20">
+        <Button variant="secondary" onClick={() => history.back()}>
+          ⟵ Back
+        </Button>
+        <div className="max-w-6xl mx-auto">
+          {/* Main Card */}
+          <div className="bg-black/80 backdrop-blur-sm rounded-lg overflow-hidden shadow-2xl">
+            {/* BLOCK 1 - Intro */}
+            <div className="md:flex">
+              {/* Poster */}
+              <div className="md:w-1/3 relative aspect-[2/3]">
+                <Image
+                  src={getPosterUrl(movie.poster_path, "w500")}
+                  alt={movie.title}
+                  fill
+                  quality={100}
+                  className="object-cover"
+                />
+              </div>
+              <div className="md:w-2/3 p-8 space-y-6">
+                {/* Title */}
+                <h1 className="text-4xl md:text-5xl font-bold">
+                  {movie.title}
+                </h1>
+                {/* Meta Info */}
+                <div className="flex flex-wrap gap-4 text-sm text-gray-300">
+                  {/* Rating */}
+                  <div className="flex items-center gap-1">
+                    <Star className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                    <span className="font-semibold">
+                      {movie.vote_average.toFixed(1)}
+                    </span>
+                    <span className="text-gray-400">
+                      ({movie.vote_count.toLocaleString()} votes)
+                    </span>
+                  </div>
+
+                  {/* Release Date */}
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-5 h-5" />
+                    <span>
+                      {new Date(movie.release_date).toLocaleDateString(
+                        "en-US",
+                        {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
+                        }
+                      )}
+                    </span>
+                  </div>
+                  {/* Runtime */}
+                  <div className="flex items-center gap-2">
+                    <Clock className="w-5 h-5" />
+                    <span>{minutes}m</span>
+                  </div>
+                </div>
+
+                {/* BLOCK 2 -Genres */}
+                <div className="flex flex-wrap gap-2">
+                  {movie.genres.map((genre) => (
+                    <span
+                      key={genre.id}
+                      className="px-3 py-1 bg-cyan-500/90 rounded-full text-sm font-semibold"
+                    >
+                      {genre.name}
+                    </span>
+                  ))}
+                </div>
+                {/* Tagline */}
+                {movie.tagline && (
+                  <p className="text-lg italic text-gray-300">
+                    {movie.tagline}
+                  </p>
+                )}
+                {/* Overview */}
+                <div>
+                  <h2 className="text-2xl font-semibold mb-2">Overview</h2>
+                  <p className="text-gray-300 leading-relaxed">
+                    {movie.overview}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* BLOCK 3 - Cast */}
+            <div className="p-4">
+              <h2 className="text-2xl font-semibold mb-4">Cast</h2>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+                {mainCast.map((actor) => (
+                  <div key={actor.id} className="text-center">
+                    <div className="relative aspect-[2/3] mb-2 rounded-md overflow-hidden">
+                      <Image
+                        src={getProfileUrl(actor.profile_path, "w185")}
+                        alt={actor.name}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <p className="text-sm font-medium truncate">{actor.name}</p>
+                    <p className="text-xs text-cyan-500/95 truncate">
+                      {actor.character}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
