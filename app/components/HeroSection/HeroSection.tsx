@@ -15,9 +15,8 @@ export default function HeroSection({ movies }: HeroProps) {
 
   return (
     <section className="relative h-[90vh] w-full">
-      {/* Background Image - Single poster on mobile, 5 on desktop */}
       <div className="absolute inset-0 opacity-50 w-full">
-        {/* Mobile: Single poster */}
+        {/* Mobile: 3 posters in grid */}
         <div className="block md:hidden relative h-full">
           <div className="grid grid-cols-3 h-full">
             {movies.slice(1, 4).map((movie) => (

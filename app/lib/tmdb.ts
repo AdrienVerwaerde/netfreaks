@@ -101,7 +101,18 @@ export async function getUpcomingMovies(
 
 // Get movie details
 export async function getMovieDetails(movieId: number): Promise<MovieDetails> {
-  return fetchFromTMDB<MovieDetails>(`/movie/${movieId}`);
+  const res = await fetch(
+    `${BASE_URL}/movie/${movieId}?api_key=${API_KEY}&language=en-US`,
+    {
+      next: { revalidate: 3600 },
+    }
+  );
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch movie details");
+  }
+
+  return res.json();
 }
 
 // Get one featured movie

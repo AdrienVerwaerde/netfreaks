@@ -1,17 +1,29 @@
-import MovieCards from "@/app/components/Cards/MovieCards";
-import { getTrendingMovies } from "@/app/lib/tmdb";
+import MovieCarousel from "@/app/components/MovieCarousel/MovieCarousel";
+import {
+  getPopularMovies,
+  getTopRatedMovies,
+  getTrendingMovies,
+} from "@/app/lib/tmdb";
 
-export default async function page() {
+export default async function Page() {
   const trendingMovies = await getTrendingMovies();
+  const popularMovies = await getPopularMovies();
+  const topRatedMovies = await getTopRatedMovies();
 
   return (
-    <section className="mb-12 w-full px-6 md:px-12">
-      <h2 className="text-3xl font-bold mb-4">Trending Movies</h2>
-      <div className="flex grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        {trendingMovies.results.map((movie) => (
-          <MovieCards movie={movie} key={movie.id} />
-        ))}
-      </div>
-    </section>
+    <main>
+      <section className="mb-12 w-full px-6 md:px-12">
+        <h2 className="text-3xl font-bold mb-4">Trending Movies</h2>
+        <MovieCarousel movies={trendingMovies.results} itemsPerPage={5} />
+      </section>
+      <section className="mb-12 w-full px-6 md:px-12">
+        <h2 className="text-3xl font-bold mb-4">Popular Movies</h2>
+        <MovieCarousel movies={popularMovies.results} itemsPerPage={5} />
+      </section>
+      <section className="mb-12 w-full px-6 md:px-12">
+        <h2 className="text-3xl font-bold mb-4">Top Rated Movies</h2>
+        <MovieCarousel movies={topRatedMovies.results} itemsPerPage={5} />
+      </section>
+    </main>
   );
 }

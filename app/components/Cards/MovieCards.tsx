@@ -2,10 +2,13 @@ import { getPosterUrl } from "@/app/lib/tmdb";
 import { Movie } from "@/app/types/tmdb";
 import Image from "next/image";
 import Link from "next/link";
+interface MovieCardsProps {
+  movie: Movie;
+}
 
-export default function MovieCards({ movie }: { movie: Movie }) {
+export default function MovieCards({ movie }: MovieCardsProps) {
   return (
-    <Link href={`/movie/${movie.id}`}>
+    <Link href={`/movies/${movie.id}`}>
       <div key={movie.id} className="group cursor-pointer">
         <div className="relative aspect-[2/3] overflow-hidden rounded-md">
           <Image

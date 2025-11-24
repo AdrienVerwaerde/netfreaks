@@ -1,6 +1,6 @@
 export default function Loader() {
   return (
-    <div className="flex items-center justify-center min-h-screen bg-black">
+    <div className="flex items-center justify-center bg-black h-[100vh]">
       <div className="flex flex-col items-center gap-6">
         <div className="text-md font-bold text-cyan-500 animate-pulse">
           Loading the best movies
