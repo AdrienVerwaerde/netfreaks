@@ -19,13 +19,13 @@ export default async function page({ searchParams }: PageProps) {
   const movies = data.results;
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      <div className="container mx-auto px-4 md:px-12 py-20">
+    <main>
+      <section className="mb-8 w-full px-6 md:px-12">
         <div className="mb-8">
           <h1 className="text-3xl md:text-4xl font-bold mb-2">
             Search Results
           </h1>
-          <p className="text-gray-400">
+          <p className="text-cyan-500">
             Found {data.total_results} results for &quot;{q}&quot;
           </p>
         </div>
@@ -44,7 +44,7 @@ export default async function page({ searchParams }: PageProps) {
             <p className="text-gray-500 mt-2">Try a different search term</p>
           </div>
         )}
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
