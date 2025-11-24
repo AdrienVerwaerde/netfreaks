@@ -14,18 +14,24 @@ export default function HeroSection({ movies }: HeroProps) {
   const router = useRouter();
 
   return (
-    <section className="relative h-[80vh] w-full">
+    <section className="relative h-[90vh] w-full">
       {/* Background Image - Single poster on mobile, 5 on desktop */}
       <div className="absolute inset-0 opacity-50 w-full">
         {/* Mobile: Single poster */}
         <div className="block md:hidden relative h-full">
-          <Image
-            src={getBackdropUrl(movies[3].backdrop_path)}
-            alt={movies[3].title}
-            fill
-            priority
-            className="object-cover"
-          />
+          <div className="grid grid-cols-3 h-full">
+            {movies.slice(1, 4).map((movie) => (
+              <div key={movie.id} className="relative h-full">
+                <Image
+                  src={getBackdropUrl(movie.backdrop_path)}
+                  alt={movie.title}
+                  fill
+                  priority
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Desktop: 5 posters in grid */}

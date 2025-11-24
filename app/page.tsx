@@ -1,6 +1,6 @@
+import Link from "next/link";
 import Button from "./components/Buttons/Button";
 import MovieCards from "./components/Cards/MovieCards";
-import NavBar from "./components/Header/NavBar";
 import HeroSection from "./components/HeroSection/HeroSection";
 import { getFeaturedMovies, getTrendingMovies } from "./lib/tmdb";
 
@@ -8,7 +8,6 @@ export default async function Home() {
   const trendingMovies = await getTrendingMovies();
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-between bg-white dark:bg-black">
-      <NavBar />
       {/* Hero Section*/}
       <section className="mb-12 w-full">
         <div className="w-full">
@@ -25,7 +24,9 @@ export default async function Home() {
           ))}
         </div>
         <div className="w-full flex items-center justify-center mt-6">
-          <Button>SEE ALL MOVIES</Button>
+          <Link href="/movies/trending">
+            <Button>SEE ALL MOVIES</Button>
+          </Link>
         </div>
       </section>
     </main>
