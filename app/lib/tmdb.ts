@@ -217,11 +217,19 @@ export async function getTVGenres(): Promise<{ genres: Genre[] }> {
 // ==================== SEARCH ==================== //
 
 // Search for movies
-export async function searchMovies(
-  query: string,
-  page: number = 1
-): Promise<TMDBResponse<Movie>> {
-  return fetchFromTMDB<TMDBResponse<Movie>>("/search/movie", { query, page });
+export async function searchMovies(query: string, page: number = 1) {
+  const response = await fetch(
+    `${BASE_URL}/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(
+      query
+    )}&page=${page}`,
+    { next: { revalidate: 3600 } }
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to search movies");
+  }
+
+  return response.json();
 }
 
 // ==================== IMAGE HELPERS ==================== //

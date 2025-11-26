@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface PaginationProps {
@@ -14,11 +14,20 @@ export default function Pagination({
 }: PaginationProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const pathname = usePathname();
 
   const changePage = (page: number) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set("page", page.toString());
-    router.push(`movies/?${params.toString()}`, { scroll: false });
+
+    // Determine the correct path based on current location
+    let basePath = "";
+    if (pathname === "/movies") {
+      basePath = "/movies";
+    } else if (pathname === "/search") {
+      basePath = "/search";
+    }
+    router.push(`${basePath}?${params.toString()}`, { scroll: false });
   };
 
   // Generate page numbers to display
