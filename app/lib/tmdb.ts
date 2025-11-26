@@ -64,6 +64,11 @@ async function fetchFromTMDB<T>(
 
 // ==================== MOVIES ==================== //
 
+// Get all movies (from discover endpoint)
+export async function discoverMovies(): Promise<TMDBResponse<Movie>> {
+  return fetchFromTMDB<TMDBResponse<Movie>>("/discover/movie");
+}
+
 // Get trending movies
 export async function getTrendingMovies(
   timeWindow: "day" | "week" = "week"
@@ -203,7 +208,7 @@ export const getImageUrl = (
   path: string | null,
   size: string = "original"
 ): string => {
-  if (!path) return "/placeholder.jpg";
+  if (!path) return "/placeholder.png";
   return `${IMAGE_BASE_URL}/${size}${path}`;
 };
 
