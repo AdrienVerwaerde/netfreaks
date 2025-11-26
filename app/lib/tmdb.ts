@@ -65,8 +65,30 @@ async function fetchFromTMDB<T>(
 // ==================== MOVIES ==================== //
 
 // Get all movies (from discover endpoint)
-export async function discoverMovies(): Promise<TMDBResponse<Movie>> {
-  return fetchFromTMDB<TMDBResponse<Movie>>("/discover/movie");
+export interface DiscoverMoviesParams {
+  page?: number;
+  sort_by?: string;
+  with_genres?: string;
+  primary_release_year?: number;
+  "vote_average.gte"?: number;
+}
+
+export async function discoverMovies(
+  params?: DiscoverMoviesParams
+): Promise<TMDBResponse<Movie>> {
+  const queryParams: Record<string, string | number> = {};
+
+  if (params) {
+    if (params.page) queryParams.page = params.page;
+    if (params.sort_by) queryParams.sort_by = params.sort_by;
+    if (params.with_genres) queryParams.with_genres = params.with_genres;
+    if (params.primary_release_year)
+      queryParams.primary_release_year = params.primary_release_year;
+    if (params["vote_average.gte"])
+      queryParams["vote_average.gte"] = params["vote_average.gte"];
+  }
+
+  return fetchFromTMDB<TMDBResponse<Movie>>("/discover/movie", queryParams);
 }
 
 // Get trending movies

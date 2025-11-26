@@ -1,9 +1,11 @@
 import FilterButton from "@/app/components/Buttons/FilterButton";
 import MovieCards from "@/app/components/Cards/MovieCards";
 import MovieCarousel from "@/app/components/MovieCarousel/MovieCarousel";
+import Pagination from "@/app/components/Pagination/Pagination";
 import SearchBar from "@/app/components/SearchBar/SearchBar";
 import {
   discoverMovies,
+  DiscoverMoviesParams,
   getMovieGenres,
   getPopularMovies,
   getTopRatedMovies,
@@ -16,13 +18,19 @@ interface PageProps {
     sort_by?: string;
     genre?: string;
     year?: string;
-    min_rating?: string;
   }>;
 }
 
 export default async function Page({ searchParams }: PageProps) {
   const params = await searchParams;
   const currentPage = params.page ? parseInt(params.page) : 1;
+  // Filter params for "All Movies" section
+  const filterParams: DiscoverMoviesParams = {
+    page: currentPage,
+    sort_by: params.sort_by || "popularity.desc",
+    with_genres: params.genre,
+    primary_release_year: params.year ? parseInt(params.year) : undefined,
+  };
   const [
     trendingMovies,
     popularMovies,
@@ -34,9 +42,11 @@ export default async function Page({ searchParams }: PageProps) {
     getPopularMovies(),
     getTopRatedMovies(),
     getMovieGenres(),
-    discoverMovies(),
+    discoverMovies(filterParams),
   ]);
   const allMovies = allMoviesData.results.slice(0, 20);
+  const hasActiveFilters =
+    params.sort_by || params.genre || params.year || currentPage > 1;
 
   return (
     <main>
@@ -59,7 +69,6 @@ export default async function Page({ searchParams }: PageProps) {
         <div className="w-full sm:flex-1">
           <SearchBar />
         </div>
-        <FilterButton genres={genresData.genres} />
       </section>
 
       <section className="mb-12 w-full px-6 md:px-12">
@@ -77,18 +86,86 @@ export default async function Page({ searchParams }: PageProps) {
         <MovieCarousel movies={topRatedMovies.results} itemsPerPage={5} />
       </section>
 
-      <section className="mb-12 w-full px-6 md:px-12">
-        <h2 className="text-3xl font-bold mb-2">All Movies</h2>
-        <p className="text-gray-400">
-          Showing {(currentPage - 1) * 20 + 1} -{" "}
-          {Math.min(currentPage * 20, allMoviesData.total_results)} of{" "}
-          {allMoviesData.total_results.toLocaleString()} movies
-        </p>
-        {/* Movies Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-5 lg:grid-cols-5 gap-4 mb-8">
-          {allMovies.map((movie) => (
-            <MovieCards key={movie.id} movie={movie} />
-          ))}
+      {/* All Movies Section */}
+      <section className="mb-12 w-full px-6 md:px-12" id="all-movies">
+        <div className="mt-8">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+            <div>
+              <h2 className="text-3xl font-bold mb-2">All Movies</h2>
+              <p className="text-cyan-500 italic">
+                {hasActiveFilters ? (
+                  <>
+                    Filtered results: Showing {(currentPage - 1) * 20 + 1} -{" "}
+                    {Math.min(currentPage * 20, allMoviesData.total_results)} of{" "}
+                    {allMoviesData.total_results.toLocaleString()} movies
+                  </>
+                ) : (
+                  <>
+                    Showing {(currentPage - 1) * 20 + 1} -{" "}
+                    {Math.min(currentPage * 20, allMoviesData.total_results)} of{" "}
+                    {allMoviesData.total_results.toLocaleString()} movies
+                  </>
+                )}
+              </p>
+            </div>
+            <FilterButton genres={genresData.genres} />
+          </div>
+
+          {/* Active Filters Display */}
+          {hasActiveFilters && (
+            <div className="flex flex-wrap gap-2 mb-4">
+              {params.sort_by && params.sort_by !== "popularity.desc" && (
+                <span className="px-3 py-1 bg-cyan-900/50 rounded-full text-sm border border-cyan-700">
+                  Sort:{" "}
+                  {params.sort_by
+                    .replace("_", " ")
+                    .replace(".desc", " ↓")
+                    .replace(".asc", " ↑")}
+                </span>
+              )}
+              {params.genre && (
+                <span className="px-3 py-1 bg-cyan-900/50 rounded-full text-sm border border-cyan-700">
+                  Genre:{" "}
+                  {
+                    genresData.genres.find(
+                      (g) => g.id.toString() === params.genre
+                    )?.name
+                  }
+                </span>
+              )}
+              {params.year && (
+                <span className="px-3 py-1 bg-cyan-900/50 rounded-full text-sm border border-cyan-700">
+                  Year: {params.year}
+                </span>
+              )}
+            </div>
+          )}
+
+          {/* Movies Grid */}
+          {allMovies.length > 0 ? (
+            <>
+              <div className="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-5 lg:grid-cols-5 gap-4 mb-8">
+                {allMovies.map((movie) => (
+                  <MovieCards key={movie.id} movie={movie} />
+                ))}
+              </div>
+
+              {/* Pagination */}
+              <Pagination
+                currentPage={currentPage}
+                totalPages={Math.min(allMoviesData.total_pages, 500)}
+              />
+            </>
+          ) : (
+            <div className="text-center py-20">
+              <p className="text-xl text-gray-400">
+                No movies found with these filters
+              </p>
+              <p className="text-gray-500 mt-2">
+                Try adjusting your search criteria
+              </p>
+            </div>
+          )}
         </div>
       </section>
     </main>

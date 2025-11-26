@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Genre } from "@/app/types/tmdb";
 import { SlidersHorizontal, X } from "lucide-react";
+import Button from "./Button";
 
 interface FilterButtonProps {
   genres: Genre[];
@@ -23,9 +24,6 @@ export default function FilterButton({ genres }: FilterButtonProps) {
     searchParams.get("genre") || ""
   );
   const [year, setYear] = useState(searchParams.get("year") || "");
-  const [minRating, setMinRating] = useState(
-    searchParams.get("min_rating") || ""
-  );
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -66,13 +64,6 @@ export default function FilterButton({ genres }: FilterButtonProps) {
       params.delete("year");
     }
 
-    // Handle min_rating
-    if (minRating) {
-      params.set("min_rating", minRating);
-    } else {
-      params.delete("min_rating");
-    }
-
     const query = searchParams.get("q");
     const newUrl = query
       ? `${pathname}?q=${query}&${params.toString()}`
@@ -86,7 +77,6 @@ export default function FilterButton({ genres }: FilterButtonProps) {
     setSortBy("popularity.desc");
     setSelectedGenre("");
     setYear("");
-    setMinRating("");
 
     const query = searchParams.get("q");
     const newUrl = query ? `${pathname}?q=${query}` : pathname;
@@ -102,7 +92,6 @@ export default function FilterButton({ genres }: FilterButtonProps) {
     sortBy !== "popularity.desc",
     selectedGenre,
     year,
-    minRating,
   ].filter(Boolean).length;
 
   return (
@@ -110,8 +99,8 @@ export default function FilterButton({ genres }: FilterButtonProps) {
       {/* Filter Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 
-                 text-white rounded-lg border border-gray-700 transition-colors
+        className="flex items-center gap-2 px-4 py-2 bg-cyan-900/30 hover:cursor-pointer
+                 text-white rounded-lg border border-cyan-800 hover:bg-cyan-900/50 focus:border-cyan-500 transition-colors
                  relative"
       >
         <SlidersHorizontal className="w-5 h-5" />
@@ -129,8 +118,8 @@ export default function FilterButton({ genres }: FilterButtonProps) {
       {/* Dropdown Panel */}
       {isOpen && (
         <div
-          className="absolute right-0 mt-2 w-80 sm:w-96 bg-gray-900 rounded-lg 
-                    shadow-2xl border border-gray-700 z-50 max-h-[80vh] overflow-y-auto"
+          className="absolute right-0 mt-2 w-80 sm:w-96 bg-background rounded-lg 
+                    shadow-2xl border border-cyan-500 z-50 max-h-[80vh] overflow-y-auto"
         >
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-gray-700">
@@ -140,7 +129,7 @@ export default function FilterButton({ genres }: FilterButtonProps) {
             </h3>
             <button
               onClick={() => setIsOpen(false)}
-              className="text-gray-400 hover:text-white transition-colors"
+              className="text-gray-400 hover:text-white transition-colors hover:cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -156,17 +145,33 @@ export default function FilterButton({ genres }: FilterButtonProps) {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="w-full bg-gray-800 text-white px-3 py-2 rounded-lg 
-                         border border-gray-700 focus:border-cyan-500 focus:outline-none"
+                className="w-full bg-cyan-900/30 text-white px-3 py-2 rounded-lg 
+                         border border-cyan-800 hover:cursor-pointer focus:border-cyan-500 focus:outline-none"
               >
-                <option value="popularity.desc">Most Popular</option>
-                <option value="popularity.asc">Least Popular</option>
-                <option value="vote_average.desc">Highest Rated</option>
-                <option value="vote_average.asc">Lowest Rated</option>
-                <option value="primary_release_date.desc">Newest First</option>
-                <option value="primary_release_date.asc">Oldest First</option>
-                <option value="title.asc">Title (A-Z)</option>
-                <option value="title.desc">Title (Z-A)</option>
+                <option className="bg-background" value="popularity.desc">
+                  Most Popular
+                </option>
+                <option className="bg-background" value="popularity.asc">
+                  Least Popular
+                </option>
+                <option
+                  className="bg-background"
+                  value="primary_release_date.desc"
+                >
+                  Newest First
+                </option>
+                <option
+                  className="bg-background"
+                  value="primary_release_date.asc"
+                >
+                  Oldest First
+                </option>
+                <option className="bg-background" value="title.asc">
+                  Title (A-Z)
+                </option>
+                <option className="bg-background" value="title.desc">
+                  Title (Z-A)
+                </option>
               </select>
             </div>
 
@@ -178,12 +183,18 @@ export default function FilterButton({ genres }: FilterButtonProps) {
               <select
                 value={selectedGenre}
                 onChange={(e) => setSelectedGenre(e.target.value)}
-                className="w-full bg-gray-800 text-white px-3 py-2 rounded-lg 
-                         border border-gray-700 focus:border-cyan-500 focus:outline-none"
+                className="w-full bg-cyan-900/30 text-white px-3 py-2 rounded-lg 
+                         border border-cyan-800 hover:cursor-pointer focus:border-cyan-500 focus:outline-none"
               >
-                <option value="">All Genres</option>
+                <option className="bg-background" value="">
+                  All Genres
+                </option>
                 {genres.map((genre) => (
-                  <option key={genre.id} value={genre.id.toString()}>
+                  <option
+                    className="bg-background"
+                    key={genre.id}
+                    value={genre.id.toString()}
+                  >
                     {genre.name}
                   </option>
                 ))}
@@ -198,56 +209,31 @@ export default function FilterButton({ genres }: FilterButtonProps) {
               <select
                 value={year}
                 onChange={(e) => setYear(e.target.value)}
-                className="w-full bg-gray-800 text-white px-3 py-2 rounded-lg 
-                         border border-gray-700 focus:border-cyan-500 focus:outline-none"
+                className="w-full bg-cyan-900/30 text-white px-3 py-2 rounded-lg 
+                         border border-cyan-800 hover:cursor-pointer focus:border-cyan-500 focus:outline-none"
               >
-                <option value="">All Years</option>
+                <option className="bg-background" value="">
+                  All Years
+                </option>
                 {years.map((y) => (
-                  <option key={y} value={y.toString()}>
+                  <option
+                    className="bg-background"
+                    key={y}
+                    value={y.toString()}
+                  >
                     {y}
                   </option>
                 ))}
               </select>
             </div>
-
-            {/* Minimum Rating */}
-            <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">
-                Minimum Rating
-              </label>
-              <select
-                value={minRating}
-                onChange={(e) => setMinRating(e.target.value)}
-                className="w-full bg-gray-800 text-white px-3 py-2 rounded-lg 
-                         border border-gray-700 focus:border-cyan-500 focus:outline-none"
-              >
-                <option value="">Any Rating</option>
-                <option value="9">9+ ⭐</option>
-                <option value="8">8+ ⭐</option>
-                <option value="7">7+ ⭐</option>
-                <option value="6">6+ ⭐</option>
-                <option value="5">5+ ⭐</option>
-                <option value="4">4+ ⭐</option>
-              </select>
-            </div>
           </div>
 
           {/* Footer Actions */}
-          <div className="flex gap-2 p-4 border-t border-gray-700">
-            <button
-              onClick={resetFilters}
-              className="flex-1 px-4 py-2 bg-gray-800 hover:bg-gray-700 
-                       text-white rounded-lg transition-colors"
-            >
+          <div className="w-full justify-end flex gap-2 p-4 border-t border-gray-700">
+            <Button onClick={resetFilters} className="flex-1 bg-cyan-900/30">
               Reset
-            </button>
-            <button
-              onClick={applyFilters}
-              className="flex-1 px-4 py-2 bg-cyan-600 hover:bg-cyan-700 
-                       text-white rounded-lg transition-colors"
-            >
-              Apply Filters
-            </button>
+            </Button>
+            <Button onClick={applyFilters}>Apply Filters</Button>
           </div>
         </div>
       )}
