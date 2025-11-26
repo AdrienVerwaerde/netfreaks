@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getMovieDetails, getMovieCredits } from "@/app/lib/tmdb";
 import MovieDetailsCard from "@/app/components/Cards/MovieDetailsCard";
+import ScrollToTopOnMount from "../../../components/ScrollManager/ScrollToTop";
 
 interface PageProps {
   params: Promise<{
@@ -22,5 +23,10 @@ export default async function page({ params }: PageProps) {
     getMovieCredits(movieId),
   ]);
 
-  return <MovieDetailsCard movie={movie} credits={credits} />;
+  return (
+    <>
+      <ScrollToTopOnMount />
+      <MovieDetailsCard movie={movie} credits={credits} />{" "}
+    </>
+  );
 }

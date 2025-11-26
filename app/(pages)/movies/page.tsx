@@ -21,7 +21,7 @@ interface PageProps {
   }>;
 }
 
-export default async function Page({ searchParams }: PageProps) {
+export default async function page({ searchParams }: PageProps) {
   const params = await searchParams;
   const currentPage = params.page ? parseInt(params.page) : 1;
   // Filter params for "All Movies" section
@@ -64,13 +64,14 @@ export default async function Page({ searchParams }: PageProps) {
         </div>
       </section>
 
-      {/* Search Bar and Filter Button */}
+      {/* Search Bar */}
       <section className="mb-8 w-full px-6 md:px-12 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="w-full sm:flex-1">
           <SearchBar />
         </div>
       </section>
 
+      {/* Movies carousels */}
       <section className="mb-12 w-full px-6 md:px-12">
         <h2 className="text-3xl font-bold mb-4">Trending Movies</h2>
         <MovieCarousel movies={trendingMovies.results} itemsPerPage={5} />

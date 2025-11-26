@@ -18,10 +18,7 @@ export default function Pagination({
   const changePage = (page: number) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set("page", page.toString());
-    router.push(`/movies/?${params.toString()}`);
-
-    // Scroll to All Movies section
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    router.push(`movies/?${params.toString()}`, { scroll: false });
   };
 
   // Generate page numbers to display

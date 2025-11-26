@@ -29,7 +29,7 @@ export default async function Home() {
           ))}
         </div>
         <div className="w-full flex items-center justify-center mt-6">
-          <Link href="/movies/popular">
+          <Link href="/movies/popular" scroll={true}>
             <Button className="w-[90vw] md:w-full">SEE MORE</Button>
           </Link>
         </div>
