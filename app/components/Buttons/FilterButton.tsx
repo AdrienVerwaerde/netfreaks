@@ -40,6 +40,27 @@ export default function FilterButton({ genres }: FilterButtonProps) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Scroll to All Movies section after navigation
+  useEffect(() => {
+    const scrollToSection = () => {
+      const allMoviesSection = document.getElementById("all-movies");
+      if (allMoviesSection) {
+        const offset = 100; // Offset from top (adjust as needed)
+        const elementPosition = allMoviesSection.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: "smooth",
+        });
+      }
+    };
+
+    // Small delay to ensure DOM is updated
+    const timer = setTimeout(scrollToSection, 100);
+    return () => clearTimeout(timer);
+  }, [searchParams]);
+
   const applyFilters = () => {
     const params = new URLSearchParams(searchParams.toString());
 

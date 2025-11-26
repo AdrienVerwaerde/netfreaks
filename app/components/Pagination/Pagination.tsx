@@ -18,7 +18,7 @@ export default function Pagination({
   const changePage = (page: number) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set("page", page.toString());
-    router.push(`/?${params.toString()}`);
+    router.push(`/movies/?${params.toString()}`);
 
     // Scroll to All Movies section
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
@@ -67,7 +67,7 @@ export default function Pagination({
       <button
         onClick={() => changePage(currentPage - 1)}
         disabled={currentPage === 1}
-        className="px-3 py-2 rounded-md bg-gray-800 text-white hover:bg-cyan-600 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-gray-800 transition-colors"
+        className="hover:cursor-pointer p-2 rounded-full bg-cyan-900/30 text-white hover:bg-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-gray-800 transition-colors"
         aria-label="Previous page"
       >
         <ChevronLeft className="w-5 h-5" />
@@ -81,10 +81,10 @@ export default function Pagination({
           disabled={page === "..." || page === currentPage}
           className={`px-4 py-2 rounded-md transition-colors ${
             page === currentPage
-              ? "bg-cyan-600 text-white font-bold"
+              ? "bg-cyan-500 text-white font-bold"
               : page === "..."
-              ? "bg-transparent text-gray-400 cursor-default"
-              : "bg-gray-800 text-white hover:bg-cyan-600"
+              ? "bg-transparent text-cyan-500 cursor-default"
+              : "hover:cursor-pointer bg-cyan-900/30 text-white hover:bg-cyan-500"
           }`}
         >
           {page}
@@ -95,7 +95,7 @@ export default function Pagination({
       <button
         onClick={() => changePage(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="px-3 py-2 rounded-md bg-gray-800 text-white hover:bg-cyan-600 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-gray-800 transition-colors"
+        className="hover:cursor-pointer p-2 rounded-full bg-cyan-900/30 text-white hover:bg-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-gray-800 transition-colors"
         aria-label="Next page"
       >
         <ChevronRight className="w-5 h-5" />
