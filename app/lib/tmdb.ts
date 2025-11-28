@@ -99,10 +99,19 @@ export async function getTrendingMovies(
 }
 
 // Get popular movies
+
+export interface PopularMoviesParams {
+  page?: number;
+}
 export async function getPopularMovies(
-  page: number = 1
+  params?: PopularMoviesParams
 ): Promise<TMDBResponse<Movie>> {
-  return fetchFromTMDB<TMDBResponse<Movie>>("/movie/popular", { page });
+  const queryParams: Record<string, string | number> = {};
+
+  if (params) {
+    if (params.page) queryParams.page = params.page;
+  }
+  return fetchFromTMDB<TMDBResponse<Movie>>("/movie/popular", queryParams);
 }
 
 // Get top rated movies
