@@ -5,6 +5,7 @@ import HeroSection from "./components/HeroSection/HeroSection";
 import { getFeaturedMovies, getPopularMovies } from "./lib/tmdb";
 import InfoCards from "./components/Cards/InfoCards";
 import { ArrowDown } from "lucide-react";
+import SearchBar from "./components/SearchBar/SearchBar";
 
 export default async function Home() {
   const popularMovies = await getPopularMovies();
@@ -16,10 +17,17 @@ export default async function Home() {
           <HeroSection movies={await getFeaturedMovies()} />
         </div>
       </section>
+
       {/* Info Cards */}
       <section className="mb-12 w-full px-6 md:px-12">
         <InfoCards />
       </section>
+
+      {/* Searchbar */}
+      <section className="mb-12 w-full px-6 md:px-12">
+        <SearchBar />
+      </section>
+
       {/* Popular Section*/}
       <section className="mb-12 w-full px-6 md:px-12">
         <h2 className="text-3xl font-bold mb-4">Popular Movies</h2>
@@ -34,6 +42,8 @@ export default async function Home() {
           </Link>
         </div>
       </section>
+
+      {/* Final CTA */}
       <section className="mb-12 w-full px-6 md:px-12">
         <div className="w-full flex items-center justify-center border-t border-cyan-900 flex flex-col">
           <h2 className="text-xl font-[ScienceGothic] font-bold mt-8 text-center">

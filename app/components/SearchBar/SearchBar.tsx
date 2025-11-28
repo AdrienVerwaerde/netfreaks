@@ -21,7 +21,9 @@ export default function SearchBar() {
 
   return (
     <form onSubmit={handleSubmit} className="relative max-w-2xl">
-      <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5" />
+      <button type="submit" className="hover:cursor-pointer">
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5" />
+      </button>
       <input
         type="text"
         value={query}
@@ -32,6 +34,7 @@ export default function SearchBar() {
                  transition-colors"
         minLength={3}
       />
+
       {query && (
         <button
           type="button"

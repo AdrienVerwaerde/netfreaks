@@ -2,7 +2,6 @@ import MovieCards from "@/app/components/Cards/MovieCards";
 import { getPopularMovies } from "@/app/lib/tmdb";
 import ScrollToTopOnMount from "../../../components/ScrollManager/ScrollToTop";
 import Pagination from "@/app/components/Pagination/Pagination";
-import { notFound } from "next/navigation";
 
 interface PageProps {
   searchParams: Promise<{

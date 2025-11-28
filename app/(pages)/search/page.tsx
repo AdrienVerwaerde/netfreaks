@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { searchMovies } from "@/app/lib/tmdb";
 import MovieCards from "@/app/components/Cards/MovieCards";
 import Pagination from "@/app/components/Pagination/Pagination";
+import { Movie } from "@/app/types/tmdb";
+import SearchBar from "@/app/components/SearchBar/SearchBar";
 
 interface PageProps {
   searchParams: Promise<{
@@ -20,7 +22,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
 
   const currentPage = parseInt(page || "1");
   const data = await searchMovies(q, currentPage);
-  const movies = data.results;
+  const movies: Movie[] = data.results;
 
   return (
     <main>
@@ -29,14 +31,16 @@ export default async function SearchPage({ searchParams }: PageProps) {
           <h1 className="text-3xl md:text-4xl font-bold mb-2">
             Search Results
           </h1>
-          <p className="text-cyan-500">
+
+          <p className="text-cyan-500 mb-4">
             Found {data.total_results} results for &quot;{q}&quot;
           </p>
+          <SearchBar />
         </div>
         {movies.length > 0 ? (
           <>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-8">
-              {movies.map((movie) => (
+              {movies.map((movie: Movie) => (
                 <MovieCards key={movie.id} movie={movie} />
               ))}
             </div>
