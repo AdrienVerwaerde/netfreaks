@@ -1,12 +1,24 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, FormEvent, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 
 export default function SearchBar() {
   const [query, setQuery] = useState("");
+  const [placeholder, setPlaceholder] = useState("Search...");
   const router = useRouter();
+
+  useEffect(() => {
+    const updatePlaceholder = () => {
+      setPlaceholder(
+        window.innerWidth >= 768 ? "Search for movies..." : "Search..."
+      );
+    };
+    updatePlaceholder();
+    window.addEventListener("resize", updatePlaceholder);
+    return () => window.removeEventListener("resize", updatePlaceholder);
+  }, []);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -28,8 +40,8 @@ export default function SearchBar() {
         type="text"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search for movies..."
-        className="w-full bg-cyan-900/30 text-white pl-12 pr-12 py-3 rounded-lg 
+        placeholder={placeholder}
+        className="w-40 md:w-full bg-cyan-900/30 text-white pl-12 pr-12 py-2 rounded-lg 
                  border border-cyan-800 focus:border-cyan-500 focus:outline-none
                  transition-colors"
         minLength={3}

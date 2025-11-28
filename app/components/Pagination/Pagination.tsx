@@ -85,7 +85,7 @@ export default function Pagination({
           key={index}
           onClick={() => typeof page === "number" && changePage(page)}
           disabled={page === "..." || page === currentPage}
-          className={`px-4 py-2 rounded-md transition-colors ${
+          className={`px-2 py-1 md:px-4 md:py-2 rounded-md transition-colors ${
             page === currentPage
               ? "bg-cyan-500 text-white font-bold"
               : page === "..."

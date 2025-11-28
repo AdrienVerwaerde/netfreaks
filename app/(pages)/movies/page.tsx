@@ -64,12 +64,12 @@ export default async function page({ searchParams }: PageProps) {
         </div>
       </section>
 
-      {/* Search Bar */}
+      {/* Search Bar
       <section className="mb-8 w-full px-6 md:px-12 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="w-full sm:flex-1">
           <SearchBar />
         </div>
-      </section>
+      </section> */}
 
       {/* Movies carousels */}
       <section className="mb-12 w-full px-6 md:px-12">
@@ -88,15 +88,15 @@ export default async function page({ searchParams }: PageProps) {
       </section>
 
       {/* All Movies Section */}
-      <section className="mb-12 w-full px-6 md:px-12" id="all-movies">
+      <section className="mb-12 w-full px-6 md:px-12">
         <div className="mt-8">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+          <div className="flex justify-between items-end sm:items-center gap-4 mb-4">
             <div>
               <h2 className="text-3xl font-bold mb-2">All Movies</h2>
               <p className="text-cyan-500 italic">
                 {hasActiveFilters ? (
                   <>
-                    Filtered results: Showing {(currentPage - 1) * 20 + 1} -{" "}
+                    Showing {(currentPage - 1) * 20 + 1} -{" "}
                     {Math.min(currentPage * 20, allMoviesData.total_results)} of{" "}
                     {allMoviesData.total_results.toLocaleString()} movies
                   </>

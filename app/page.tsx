@@ -5,7 +5,6 @@ import HeroSection from "./components/HeroSection/HeroSection";
 import { getFeaturedMovies, getPopularMovies } from "./lib/tmdb";
 import InfoCards from "./components/Cards/InfoCards";
 import { ArrowDown } from "lucide-react";
-import SearchBar from "./components/SearchBar/SearchBar";
 
 export default async function Home() {
   const popularMovies = await getPopularMovies();
@@ -23,10 +22,10 @@ export default async function Home() {
         <InfoCards />
       </section>
 
-      {/* Searchbar */}
+      {/* Searchbar
       <section className="mb-12 w-full px-6 md:px-12">
         <SearchBar />
-      </section>
+      </section> */}
 
       {/* Popular Section*/}
       <section className="mb-12 w-full px-6 md:px-12">
