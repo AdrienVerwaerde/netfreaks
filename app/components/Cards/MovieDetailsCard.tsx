@@ -42,10 +42,10 @@ export default function MovieDetailsCard({
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 md:px-12 py-20">
-        <Button variant="secondary" onClick={() => history.back()}>
-          ⟵ Back
-        </Button>
         <div className="max-w-6xl mx-auto">
+          <Button variant="secondary" onClick={() => history.back()}>
+            ⟵ Back
+          </Button>
           {/* Main Card */}
           <div className="bg-black/80 backdrop-blur-sm rounded-lg overflow-hidden shadow-2xl">
             {/* BLOCK 1 - Intro */}
