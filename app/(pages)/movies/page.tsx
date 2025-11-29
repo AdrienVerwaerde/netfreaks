@@ -3,7 +3,6 @@ import MovieCards from "@/app/components/Cards/MovieCards";
 import MovieCarousel from "@/app/components/MovieCarousel/MovieCarousel";
 import Pagination from "@/app/components/Pagination/Pagination";
 import ScrollToTopOnMount from "@/app/components/ScrollManager/ScrollToTop";
-import SearchBar from "@/app/components/SearchBar/SearchBar";
 import {
   discoverMovies,
   DiscoverMoviesParams,
