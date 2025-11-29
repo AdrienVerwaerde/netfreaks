@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Genre } from "@/app/types/tmdb";
 import { SlidersHorizontal, X } from "lucide-react";
@@ -25,6 +25,11 @@ export default function FilterButton({ genres }: FilterButtonProps) {
   );
   const [year, setYear] = useState(searchParams.get("year") || "");
 
+  // Memorize the close dropdown handler
+  const closeDropdown = useCallback(() => {
+    setIsOpen(false);
+  }, []);
+
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -32,32 +37,36 @@ export default function FilterButton({ genres }: FilterButtonProps) {
         dropdownRef.current &&
         !dropdownRef.current.contains(event.target as Node)
       ) {
-        setIsOpen(false);
+        closeDropdown();
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
 
-  const applyFilters = () => {
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isOpen, closeDropdown]);
+
+  // Memorize apply filters function
+  const applyFilters = useCallback(() => {
     const params = new URLSearchParams(searchParams.toString());
 
-    // Handle sort_by
+    // sort_by
     if (sortBy && sortBy !== "popularity.desc") {
       params.set("sort_by", sortBy);
     } else {
       params.delete("sort_by");
     }
 
-    // Handle genre
+    // genre
     if (selectedGenre) {
       params.set("genre", selectedGenre);
     } else {
       params.delete("genre");
     }
 
-    // Handle year
+    // year
     if (year) {
       params.set("year", year);
     } else {
@@ -71,9 +80,10 @@ export default function FilterButton({ genres }: FilterButtonProps) {
 
     router.push(newUrl, { scroll: false });
     setIsOpen(false);
-  };
+  }, [sortBy, selectedGenre, year, searchParams, pathname, router]);
 
-  const resetFilters = () => {
+  // Memorize reset filters function
+  const resetFilters = useCallback(() => {
     setSortBy("popularity.desc");
     setSelectedGenre("");
     setYear("");
@@ -82,12 +92,43 @@ export default function FilterButton({ genres }: FilterButtonProps) {
     const newUrl = query ? `${pathname}?q=${query}` : pathname;
     router.push(newUrl, { scroll: false });
     setIsOpen(false);
-  };
+  }, [searchParams, pathname, router]);
+
+  // Memorize toggle function
+  const toggleDropdown = useCallback(() => {
+    setIsOpen((prev) => !prev);
+  }, []);
+
+  // Memoize change handlers
+  const handleSortChange = useCallback(
+    (e: React.ChangeEvent<HTMLSelectElement>) => {
+      setSortBy(e.target.value);
+    },
+    []
+  );
+
+  const handleGenreChange = useCallback(
+    (e: React.ChangeEvent<HTMLSelectElement>) => {
+      setSelectedGenre(e.target.value);
+    },
+    []
+  );
+
+  const handleYearChange = useCallback(
+    (e: React.ChangeEvent<HTMLSelectElement>) => {
+      setYear(e.target.value);
+    },
+    []
+  );
 
   const currentYear = new Date().getFullYear();
-  const years = Array.from({ length: 50 }, (_, i) => currentYear - i);
 
-  // Count active filters
+  // Memorize years array calculation (only recalculates if currentYear changes)
+  const years = useCallback(() => {
+    return Array.from({ length: 50 }, (_, i) => currentYear - i);
+  }, [currentYear])();
+
+  // Count active filters - use useMemo if you want to memoize the calculation
   const activeFiltersCount = [
     sortBy !== "popularity.desc",
     selectedGenre,
@@ -98,7 +139,7 @@ export default function FilterButton({ genres }: FilterButtonProps) {
     <div className="relative" ref={dropdownRef}>
       {/* Filter Button */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={toggleDropdown}
         className="flex items-center gap-2 px-4 py-2 bg-cyan-900/30 hover:cursor-pointer
                  text-white rounded-lg border border-cyan-800 hover:bg-cyan-900/50 focus:border-cyan-500 transition-colors
                  relative"
@@ -109,6 +150,7 @@ export default function FilterButton({ genres }: FilterButtonProps) {
           <span
             className="absolute -top-2 -right-2 bg-cyan-600 text-white 
                          text-xs w-5 h-5 rounded-full flex items-center justify-center"
+            aria-label={`${activeFiltersCount} active filters`}
           >
             {activeFiltersCount}
           </span>
@@ -128,8 +170,9 @@ export default function FilterButton({ genres }: FilterButtonProps) {
               Filters
             </h3>
             <button
-              onClick={() => setIsOpen(false)}
+              onClick={closeDropdown}
               className="text-gray-400 hover:text-white transition-colors hover:cursor-pointer"
+              aria-label="Close filters"
             >
               <X className="w-5 h-5" />
             </button>
@@ -144,7 +187,7 @@ export default function FilterButton({ genres }: FilterButtonProps) {
               </label>
               <select
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
+                onChange={handleSortChange}
                 className="w-full bg-cyan-900/30 text-white px-3 py-2 rounded-lg 
                          border border-cyan-800 hover:cursor-pointer focus:border-cyan-500 focus:outline-none"
               >
@@ -182,7 +225,7 @@ export default function FilterButton({ genres }: FilterButtonProps) {
               </label>
               <select
                 value={selectedGenre}
-                onChange={(e) => setSelectedGenre(e.target.value)}
+                onChange={handleGenreChange}
                 className="w-full bg-cyan-900/30 text-white px-3 py-2 rounded-lg 
                          border border-cyan-800 hover:cursor-pointer focus:border-cyan-500 focus:outline-none"
               >
@@ -208,7 +251,7 @@ export default function FilterButton({ genres }: FilterButtonProps) {
               </label>
               <select
                 value={year}
-                onChange={(e) => setYear(e.target.value)}
+                onChange={handleYearChange}
                 className="w-full bg-cyan-900/30 text-white px-3 py-2 rounded-lg 
                          border border-cyan-800 hover:cursor-pointer focus:border-cyan-500 focus:outline-none"
               >
