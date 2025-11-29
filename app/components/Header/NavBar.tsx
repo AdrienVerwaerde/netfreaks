@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import SearchBar from "../SearchBar/SearchBar";
+import { Heart } from "lucide-react";
 
 export default function NavBar() {
   return (
@@ -10,11 +11,19 @@ export default function NavBar() {
           src="/logo.png"
           alt="Logo"
           width={160}
-          height={160}
-          className="h-auto"
+          height={120}
+          className="w-[120px] md:w-[160px]"
         />
       </Link>
-      <SearchBar />
+      <div className="flex gap-4">
+        <SearchBar />
+        <Link
+          href="/favorites"
+          className="text-white hover:text-cyan-500 transition-colors flex items-center gap-2 border rounded-full border-cyan-800 bg-cyan-900/30 px-2.5 hover:border-cyan-500"
+        >
+          <Heart className="w-5 h-5" />
+        </Link>
+      </div>
     </div>
   );
 }

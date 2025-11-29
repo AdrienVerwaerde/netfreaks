@@ -29,7 +29,9 @@ export default function MovieCards({ movie }: MovieCardsProps) {
           {/* Favorite Button */}
           <div
             className={`absolute top-2 right-2 transition-opacity ${
-              favorite ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+              favorite
+                ? "opacity-100"
+                : "opacity-100 md:opacity-0 group-hover:opacity-100"
             }`}
           >
             <FavoriteButton movie={movie} size="sm" />

@@ -67,7 +67,7 @@ export default function SearchBar() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder={placeholder}
-        className="w-40 md:w-full bg-cyan-900/30 text-white pl-12 pr-12 py-2 rounded-lg 
+        className="w-40 md:w-full bg-cyan-900/30 text-white pl-12 pr-10 py-2 rounded-lg 
                  border border-cyan-800 focus:border-cyan-500 focus:outline-none
                  transition-colors"
         minLength={3}

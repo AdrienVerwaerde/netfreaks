@@ -52,7 +52,7 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
     }
   }, [favorites, isLoaded]);
 
-  // Memorize the favorite functions to avoid unnecessary re-renders
+  // Memorize the favorite functions
   const addFavorite = useCallback((movie: FavoriteMovie) => {
     setFavorites((prev) => {
       if (prev.some((fav) => fav.id === movie.id)) {

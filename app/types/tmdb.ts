@@ -131,8 +131,16 @@ export interface VideosResponse {
 export interface FavoriteMovie {
   id: number;
   title: string;
+  original_title: string;
+  overview: string;
   poster_path: string | null;
+  backdrop_path: string | null;
   release_date: string;
   vote_average: number;
-  addedAt: number;
+  vote_count: number;
+  popularity: number;
+  adult: boolean;
+  genre_ids: number[];
+  original_language: string;
+  video: boolean;
 }

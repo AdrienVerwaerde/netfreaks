@@ -5,6 +5,8 @@ import { Star, Calendar, Clock } from "lucide-react";
 import { MovieDetails, CreditsResponse } from "@/app/types/tmdb";
 import { getBackdropUrl, getPosterUrl, getProfileUrl } from "@/app/lib/tmdb";
 import Button from "../Buttons/Button";
+import FavoriteButton from "../Buttons/FavoriteButton";
+import { useFavorites } from "@/app/contexts/FavoritesContext";
 
 interface MovieDetailsCardProps {
   movie: MovieDetails;
@@ -23,6 +25,10 @@ export default function MovieDetailsCard({
 
   // Format runtime
   const minutes = movie.runtime ?? 0;
+
+  const { isFavorite } = useFavorites();
+
+  const favorite = isFavorite(movie.id);
 
   return (
     <div className="relative min-h-screen">
@@ -60,6 +66,10 @@ export default function MovieDetailsCard({
                   quality={75}
                   className="object-cover"
                 />
+              </div>
+              {/* Favorite Button */}
+              <div className="z-10 absolute top-2 right-2">
+                <FavoriteButton movie={movie} size="sm" />
               </div>
               <div className="md:w-2/3 p-8 space-y-6">
                 {/* Title */}

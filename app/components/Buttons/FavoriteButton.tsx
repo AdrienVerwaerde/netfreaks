@@ -34,7 +34,15 @@ export default function FavoriteButton({
       poster_path: movie.poster_path,
       release_date: movie.release_date,
       vote_average: movie.vote_average,
-      addedAt: Date.now(),
+      original_title: movie.original_title,
+      overview: movie.overview,
+      backdrop_path: movie.backdrop_path,
+      vote_count: movie.vote_count,
+      popularity: movie.popularity,
+      adult: movie.adult,
+      genre_ids: movie.genre_ids,
+      original_language: movie.original_language,
+      video: movie.video,
     };
 
     toggleFavorite(favoriteMovie);
