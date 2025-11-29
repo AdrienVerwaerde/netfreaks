@@ -23,6 +23,7 @@ export default function MovieCards({ movie }: MovieCardsProps) {
             src={getPosterUrl(movie.poster_path)}
             alt={movie.title}
             fill
+            sizes="3xl"
             className="object-cover transition-transform group-hover:scale-110"
           />
           {/* Favorite Button */}

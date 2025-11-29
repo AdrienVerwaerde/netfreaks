@@ -32,9 +32,10 @@ export default function MovieDetailsCard({
           src={getBackdropUrl(movie.backdrop_path)}
           alt={movie.title}
           fill
+          quality={75}
+          sizes="3xl"
           className="object-cover"
           priority
-          quality={100}
         />
         {/* Dark overlay */}
         <div className="absolute inset-0 bg-black/70" />
@@ -56,7 +57,7 @@ export default function MovieDetailsCard({
                   src={getPosterUrl(movie.poster_path, "w500")}
                   alt={movie.title}
                   fill
-                  quality={100}
+                  quality={75}
                   className="object-cover"
                 />
               </div>
@@ -145,6 +146,7 @@ export default function MovieDetailsCard({
                         src={getProfileUrl(actor.profile_path, "w185")}
                         alt={actor.name}
                         fill
+                        sizes="3xl"
                         className="object-cover"
                       />
                     </div>
