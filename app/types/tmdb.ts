@@ -127,3 +127,12 @@ export interface VideosResponse {
   id: number;
   results: Video[];
 }
+
+export interface FavoriteMovie {
+  id: number;
+  title: string;
+  poster_path: string | null;
+  release_date: string;
+  vote_average: number;
+  addedAt: number;
+}
