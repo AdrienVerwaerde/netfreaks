@@ -1,6 +1,12 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+} from "react";
 import { FavoriteMovie } from "../types/tmdb";
 
 interface FavoritesContextType {
@@ -46,31 +52,37 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
     }
   }, [favorites, isLoaded]);
 
-  const addFavorite = (movie: FavoriteMovie) => {
+  // Memorize the favorite functions to avoid unnecessary re-renders
+  const addFavorite = useCallback((movie: FavoriteMovie) => {
     setFavorites((prev) => {
-      // Prevent duplicates
       if (prev.some((fav) => fav.id === movie.id)) {
         return prev;
       }
       return [...prev, { ...movie, addedAt: Date.now() }];
     });
-  };
+  }, []);
 
-  const removeFavorite = (movieId: number) => {
+  const removeFavorite = useCallback((movieId: number) => {
     setFavorites((prev) => prev.filter((fav) => fav.id !== movieId));
-  };
+  }, []);
 
-  const isFavorite = (movieId: number) => {
-    return favorites.some((fav) => fav.id === movieId);
-  };
+  const isFavorite = useCallback(
+    (movieId: number) => {
+      return favorites.some((fav) => fav.id === movieId);
+    },
+    [favorites]
+  );
 
-  const toggleFavorite = (movie: FavoriteMovie) => {
-    if (isFavorite(movie.id)) {
-      removeFavorite(movie.id);
-    } else {
-      addFavorite(movie);
-    }
-  };
+  const toggleFavorite = useCallback(
+    (movie: FavoriteMovie) => {
+      if (isFavorite(movie.id)) {
+        removeFavorite(movie.id);
+      } else {
+        addFavorite(movie);
+      }
+    },
+    [isFavorite, removeFavorite, addFavorite]
+  );
 
   return (
     <FavoritesContext.Provider
