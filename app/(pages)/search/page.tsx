@@ -3,7 +3,6 @@ import { searchMovies } from "@/app/lib/tmdb";
 import MovieCards from "@/app/components/Cards/MovieCards";
 import Pagination from "@/app/components/Pagination/Pagination";
 import { Movie } from "@/app/types/tmdb";
-import SearchBar from "@/app/components/SearchBar/SearchBar";
 
 interface PageProps {
   searchParams: Promise<{
@@ -12,7 +11,12 @@ interface PageProps {
   }>;
 }
 
+async function delay(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 export default async function SearchPage({ searchParams }: PageProps) {
+  await delay(1000);
   const params = await searchParams;
   const { q, page } = params;
 
@@ -35,7 +39,6 @@ export default async function SearchPage({ searchParams }: PageProps) {
           <p className="text-cyan-500 mb-4">
             Found {data.total_results} results for &quot;{q}&quot;
           </p>
-          <SearchBar />
         </div>
         {movies.length > 0 ? (
           <>

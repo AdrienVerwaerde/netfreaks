@@ -2,6 +2,7 @@ import FilterButton from "@/app/components/Buttons/FilterButton";
 import MovieCards from "@/app/components/Cards/MovieCards";
 import MovieCarousel from "@/app/components/MovieCarousel/MovieCarousel";
 import Pagination from "@/app/components/Pagination/Pagination";
+import ScrollToTopOnMount from "@/app/components/ScrollManager/ScrollToTop";
 import SearchBar from "@/app/components/SearchBar/SearchBar";
 import {
   discoverMovies,
@@ -21,9 +22,16 @@ interface PageProps {
   }>;
 }
 
+async function delay(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 export default async function page({ searchParams }: PageProps) {
+  await delay(1000);
+
   const params = await searchParams;
   const currentPage = params.page ? parseInt(params.page) : 1;
+
   // Filter params for "All Movies" section
   const filterParams: DiscoverMoviesParams = {
     page: currentPage,
@@ -50,6 +58,7 @@ export default async function page({ searchParams }: PageProps) {
 
   return (
     <main>
+      <ScrollToTopOnMount />
       <section className="mb-8 w-full px-6 md:px-12">
         <div className="mb-8 border-b border-cyan-900">
           <h1 className="text-3xl font-bold font-[ScienceGothic]">

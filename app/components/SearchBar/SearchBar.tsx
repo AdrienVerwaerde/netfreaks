@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent, useEffect } from "react";
+import { useState, FormEvent, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 
@@ -9,26 +9,51 @@ export default function SearchBar() {
   const [placeholder, setPlaceholder] = useState("Search...");
   const router = useRouter();
 
+  // useRef to focus search input directly on mount
+  const inputRef = useRef<HTMLInputElement>(null);
+  // Focus again if screen size changes
+  const resizeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Auto-focus on mount
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []); // Empty dependency array = runs once on mount
+
   useEffect(() => {
     const updatePlaceholder = () => {
-      setPlaceholder(
-        window.innerWidth >= 768 ? "Search for movies..." : "Search..."
-      );
+      if (resizeTimeoutRef.current) {
+        clearTimeout(resizeTimeoutRef.current);
+      }
+
+      resizeTimeoutRef.current = setTimeout(() => {
+        setPlaceholder(
+          window.innerWidth >= 768 ? "Search for movies..." : "Search..."
+        );
+      }, 150);
     };
+
     updatePlaceholder();
     window.addEventListener("resize", updatePlaceholder);
-    return () => window.removeEventListener("resize", updatePlaceholder);
+
+    return () => {
+      window.removeEventListener("resize", updatePlaceholder);
+      if (resizeTimeoutRef.current) {
+        clearTimeout(resizeTimeoutRef.current);
+      }
+    };
   }, []);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (query.trim().length >= 3) {
       router.push(`/search?q=${encodeURIComponent(query.trim())}`);
+      inputRef.current?.blur();
     }
   };
 
   const clearSearch = () => {
     setQuery("");
+    inputRef.current?.focus();
   };
 
   return (
@@ -37,6 +62,7 @@ export default function SearchBar() {
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5" />
       </button>
       <input
+        ref={inputRef}
         type="text"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
