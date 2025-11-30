@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SearchBar from "../SearchBar/SearchBar";
 import { Heart } from "lucide-react";
+import DarkModeButton from "../Buttons/DarkModeButton";
 
 export default function NavBar() {
   return (
@@ -23,6 +24,7 @@ export default function NavBar() {
         >
           <Heart className="w-5 h-5" />
         </Link>
+        <DarkModeButton />
       </div>
     </nav>
   );

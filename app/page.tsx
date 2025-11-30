@@ -6,7 +6,7 @@ import { getFeaturedMovies } from "./lib/tmdb";
 
 export default async function Home() {
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-between bg-background">
+    <main className="flex min-h-screen w-full flex-col items-center justify-between  bg-background dark:bg-foreground">
       {/* Hero Section*/}
       <HeroSection movies={await getFeaturedMovies()} />
 
