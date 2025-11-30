@@ -67,11 +67,11 @@ export default function FavoriteButton({
   return (
     <button
       onClick={handleClick}
-      className={`group rounded-full cursor-pointer bg-background
+      className={`group rounded-full cursor-pointer bg-background dark:bg-foreground
                  hover:bg-cyan-900 transition-all
                  ${
                    favorite
-                     ? "bg-background"
+                     ? "bg-background dark:bg-foreground"
                      : "border-gray-700 hover:border-cyan-500"
                  }
                  ${buttonSizeClasses[size]}
@@ -85,7 +85,7 @@ export default function FavoriteButton({
           className={`transition-all ${sizeClasses[size]} ${
             favorite
               ? "fill-cyan-500 text-cyan-500"
-              : "text-gray-300 group-hover:text-cyan-500"
+              : "text-cyan-500 group-hover:text-cyan-500"
           }`}
         />
         {showLabel && (

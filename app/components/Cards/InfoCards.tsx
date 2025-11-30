@@ -11,7 +11,9 @@ export default function InfoCards() {
               <h3 className="text-xl font-bold mb-4 text-white font-[ScienceGothic]">
                 {card.title}
               </h3>
-              <p className="text-sm transition-opacity">{card.content}</p>
+              <p className="text-sm transition-opacity text-background">
+                {card.content}
+              </p>
             </div>
           </div>
         ))}

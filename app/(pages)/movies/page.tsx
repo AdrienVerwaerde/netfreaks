@@ -56,7 +56,7 @@ export default async function page({ searchParams }: PageProps) {
     params.sort_by || params.genre || params.year || currentPage > 1;
 
   return (
-    <main>
+    <main className="pt-6 bg-background dark:bg-foreground">
       <ScrollToTopOnMount />
       <section className="mb-8 w-full px-6 md:px-12">
         <div className="mb-8 border-b border-cyan-900">

@@ -22,9 +22,9 @@ export default async function page({ searchParams }: PageProps) {
   const movies = data.results;
 
   return (
-    <main>
+    <main className="pt-6 bg-background dark:bg-foreground">
       <ScrollToTopOnMount />
-      <section className="mb-12 w-full px-6 md:px-12">
+      <section className="mb-14 w-full px-6 md:px-12">
         <h2 className="text-3xl font-bold mb-4">Popular Movies</h2>
         {movies.length > 0 ? (
           <>

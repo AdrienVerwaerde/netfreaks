@@ -14,7 +14,7 @@ export default function HeroSection({ movies }: HeroProps) {
   const router = useRouter();
 
   return (
-    <section className="relative h-[90vh] w-full mb-12">
+    <section className="relative h-[90vh] w-full mb-12 bg-foreground">
       <div className="absolute inset-0 opacity-50 w-full">
         {/* Mobile: 3 posters in grid */}
         <div className="block md:hidden relative h-full">
@@ -54,10 +54,10 @@ export default function HeroSection({ movies }: HeroProps) {
         <div className="container px-6 md:px-12">
           <div className="max-w-2xl space-y-4 md:space-y-6">
             {/* Title */}
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-shadow-lg mt-8">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-shadow-lg mt-8 text-background">
               Best movies. <br></br>Better platform.
             </h1>
-            <h3 className="text-xl font-bold text-shadow-md mt-8">
+            <h3 className="text-xl font-bold text-shadow-md mt-8 text-background">
               We love movies as much as you do, <br></br>so we made a place for
               them.
             </h3>
@@ -69,7 +69,7 @@ export default function HeroSection({ movies }: HeroProps) {
       </div>
 
       {/* Bottom Fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent dark:from-foreground to-transparent" />
     </section>
   );
 }

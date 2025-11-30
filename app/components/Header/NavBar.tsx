@@ -2,11 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import SearchBar from "../SearchBar/SearchBar";
 import { Heart } from "lucide-react";
-import DarkModeButton from "../Buttons/DarkModeButton";
 
 export default function NavBar() {
   return (
-    <nav className="w-full h-20 px-6 md:px-12 py-4 flex items-center justify-between bg-background sticky top-0 z-50">
+    <nav className="w-full h-20 px-6 md:px-12 py-4 flex items-center justify-between bg-foreground sticky top-0 z-50">
       <Link href="/" className="cursor-pointer hover:scale-105 transition-all">
         <Image
           src="/logo.png"
@@ -24,7 +23,6 @@ export default function NavBar() {
         >
           <Heart className="w-5 h-5" />
         </Link>
-        <DarkModeButton />
       </div>
     </nav>
   );

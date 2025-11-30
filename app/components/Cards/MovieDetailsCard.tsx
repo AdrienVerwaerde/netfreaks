@@ -54,7 +54,7 @@ export default function MovieDetailsCard({
             ⟵ Back
           </Button>
           {/* Main Card */}
-          <div className="bg-black/80 backdrop-blur-sm rounded-lg overflow-hidden shadow-2xl">
+          <div className="bg-background dark:bg-foreground/80 backdrop-blur-sm rounded-lg overflow-hidden shadow-2xl">
             {/* BLOCK 1 - Intro */}
             <div className="md:flex">
               {/* Poster */}
@@ -69,7 +69,7 @@ export default function MovieDetailsCard({
               </div>
               {/* Favorite Button */}
               <div className="z-10 absolute top-2 right-2">
-                <FavoriteButton movie={movie} size="sm" />
+                <FavoriteButton movie={movie} size="md" />
               </div>
               <div className="md:w-2/3 p-8 space-y-6">
                 {/* Title */}
@@ -86,7 +86,7 @@ export default function MovieDetailsCard({
                   </p>
                 )}
                 {/* Meta Info */}
-                <div className="flex flex-wrap gap-4 text-sm text-gray-300">
+                <div className="flex flex-wrap gap-4 text-sm text-gray-500 dark:text-gray-300">
                   {/* Rating */}
                   <div className="flex items-center gap-1">
                     <Star className="w-5 h-5 fill-yellow-400 text-yellow-400" />
@@ -123,7 +123,7 @@ export default function MovieDetailsCard({
                   {movie.genres.map((genre) => (
                     <span
                       key={genre.id}
-                      className="px-3 py-1 bg-cyan-500/90 rounded-full text-sm font-semibold"
+                      className="px-3 py-1 bg-cyan-500/90 text-background rounded-full text-sm font-semibold"
                     >
                       {genre.name}
                     </span>
@@ -131,14 +131,14 @@ export default function MovieDetailsCard({
                 </div>
                 {/* Tagline */}
                 {movie.tagline && (
-                  <p className="text-lg italic text-gray-300">
+                  <p className="text-lg italic text-gray-500 dark:text-gray-300">
                     {movie.tagline}
                   </p>
                 )}
                 {/* Overview */}
                 <div>
                   <h2 className="text-2xl font-semibold mb-2">Overview</h2>
-                  <p className="text-gray-300 leading-relaxed">
+                  <p className="text-gray-300 leading-relaxed text-gray-500 dark:text-gray-300">
                     {movie.overview}
                   </p>
                 </div>

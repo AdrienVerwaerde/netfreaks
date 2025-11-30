@@ -5,6 +5,7 @@ import "./globals.css";
 import NavBar from "./components/Header/NavBar";
 import { FavoritesProvider } from "./contexts/FavoritesContext";
 import ThemeProvider from "./contexts/ThemeProvider";
+import DarkModeButton from "./components/Buttons/DarkModeButton";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -56,6 +57,7 @@ export default function RootLayout({
         >
           <FavoritesProvider>
             <NavBar />
+            <DarkModeButton />
             {children}
           </FavoritesProvider>
         </ThemeProvider>

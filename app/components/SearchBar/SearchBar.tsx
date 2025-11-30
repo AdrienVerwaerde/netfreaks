@@ -59,7 +59,7 @@ export default function SearchBar() {
   return (
     <form onSubmit={handleSubmit} className="relative max-w-2xl">
       <button type="submit" className="hover:cursor-pointer">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-background" />
       </button>
       <input
         ref={inputRef}
