@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import NavBar from "./components/Header/NavBar";
 import { FavoritesProvider } from "./contexts/FavoritesContext";
+import { ThemeProvider } from "./contexts/ThemeContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -45,12 +46,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${scienceGothic.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${scienceGothic.variable} antialiased dark dark:bg-background bg-foreground`}
       >
-        <FavoritesProvider>
-          <NavBar />
-          {children}
-        </FavoritesProvider>
+        <ThemeProvider>
+          <FavoritesProvider>
+            <NavBar />
+            {children}
+          </FavoritesProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

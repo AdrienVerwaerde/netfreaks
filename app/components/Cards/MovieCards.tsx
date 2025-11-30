@@ -37,7 +37,9 @@ export default function MovieCards({ movie }: MovieCardsProps) {
             <FavoriteButton movie={movie} size="sm" />
           </div>
         </div>
-        <h3 className="mt-2 text-sm truncate">{movie.title}</h3>
+        <h3 className="mt-2 text-sm truncate text-background dark:text-white">
+          {movie.title}
+        </h3>
       </div>
     </Link>
   );

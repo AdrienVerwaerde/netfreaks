@@ -14,7 +14,7 @@ export default function HeroSection({ movies }: HeroProps) {
   const router = useRouter();
 
   return (
-    <section className="relative h-[90vh] w-full">
+    <section className="relative h-[90vh] w-full mb-12">
       <div className="absolute inset-0 opacity-50 w-full">
         {/* Mobile: 3 posters in grid */}
         <div className="block md:hidden relative h-full">

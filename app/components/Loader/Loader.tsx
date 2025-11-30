@@ -6,6 +6,7 @@ export default function Loader() {
           Loading the best movies
         </div>
         <div className="w-64 h-1 bg-gray-800 rounded-full overflow-hidden">
+          {/* Loading bar: empty div that gets the animation */}
           <div className="h-full bg-cyan-500 animate-loading-bar"></div>
         </div>
       </div>
