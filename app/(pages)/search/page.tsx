@@ -29,7 +29,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
   const movies: Movie[] = data.results;
 
   return (
-    <main className="pt-6 bg-background dark:bg-foreground h-[90vh]">
+    <main className="pt-6 bg-background dark:bg-foreground">
       <section className="mb-8 w-full px-6 md:px-12">
         <div className="mb-8">
           <h1 className="text-3xl md:text-4xl font-bold mb-2">

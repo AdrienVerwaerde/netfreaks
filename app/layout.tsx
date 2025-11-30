@@ -45,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="bg-background dark:bg-foreground">
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${scienceGothic.variable}  antialiased`}
       >

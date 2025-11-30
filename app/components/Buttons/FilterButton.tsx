@@ -140,9 +140,7 @@ export default function FilterButton({ genres }: FilterButtonProps) {
       {/* Filter Button */}
       <button
         onClick={toggleDropdown}
-        className="flex items-center gap-2 px-4 py-2 bg-cyan-900/30 hover:cursor-pointer
-                 text-white rounded-lg border border-cyan-800 hover:bg-cyan-900/50 focus:border-cyan-500 transition-colors
-                 relative"
+        className="flex items-center gap-2 px-4 py-2 bg-cyan-900 dark:bg-cyan-900/30 hover:cursor-pointer text-white rounded-lg border border-cyan-500 dark:border-cyan-800 hover:dark:bg-cyan-900/50 hover:bg-cyan-700 focus:border-cyan-500 transition-colors relative"
       >
         <SlidersHorizontal className="w-5 h-5" />
         <span className="hidden sm:inline">Filters</span>
@@ -160,18 +158,18 @@ export default function FilterButton({ genres }: FilterButtonProps) {
       {/* Dropdown Panel */}
       {isOpen && (
         <div
-          className="absolute right-0 mt-2 w-80 sm:w-96 bg-background rounded-lg 
+          className="absolute right-0 mt-2 w-80 sm:w-96 bg-background dark:bg-foreground rounded-lg 
                     shadow-2xl border border-cyan-500 z-50 max-h-[80vh] overflow-y-auto"
         >
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-gray-700">
-            <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-              <SlidersHorizontal className="w-5 h-5" />
+            <h3 className="text-lg text-foreground dark:text-background font-semibold flex items-center gap-2">
+              <SlidersHorizontal className="w-5 h-5 " />
               Filters
             </h3>
             <button
               onClick={closeDropdown}
-              className="text-gray-400 hover:text-white transition-colors hover:cursor-pointer"
+              className="text-gray-400 hover:dark:text-background hover:text-cyan-500 transition-colors hover:cursor-pointer"
               aria-label="Close filters"
             >
               <X className="w-5 h-5" />
@@ -182,37 +180,49 @@ export default function FilterButton({ genres }: FilterButtonProps) {
           <div className="p-4 space-y-4">
             {/* Sort By */}
             <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">
+              <label className="block text-sm font-medium mb-2 text-gray-600 dark:text-gray-300">
                 Sort By
               </label>
               <select
                 value={sortBy}
                 onChange={handleSortChange}
-                className="w-full bg-cyan-900/30 text-white px-3 py-2 rounded-lg 
+                className="w-full bg-cyan-900 dark:bg-cyan-900/30 text-white px-3 py-2 rounded-lg 
                          border border-cyan-800 hover:cursor-pointer focus:border-cyan-500 focus:outline-none"
               >
-                <option className="bg-background" value="popularity.desc">
+                <option
+                  className="bg-background dark:bg-foreground text-foreground dark:text-background"
+                  value="popularity.desc"
+                >
                   Most Popular
                 </option>
-                <option className="bg-background" value="popularity.asc">
+                <option
+                  className="bg-background dark:bg-foreground text-foreground dark:text-background"
+                  value="popularity.asc"
+                >
                   Least Popular
                 </option>
                 <option
-                  className="bg-background"
+                  className="bg-background dark:bg-foreground text-foreground dark:text-background"
                   value="primary_release_date.desc"
                 >
                   Newest First
                 </option>
                 <option
-                  className="bg-background"
+                  className="bg-background dark:bg-foreground text-foreground dark:text-background"
                   value="primary_release_date.asc"
                 >
                   Oldest First
                 </option>
-                <option className="bg-background" value="title.asc">
+                <option
+                  className="bg-background dark:bg-foreground text-foreground dark:text-background"
+                  value="title.asc"
+                >
                   Title (A-Z)
                 </option>
-                <option className="bg-background" value="title.desc">
+                <option
+                  className="bg-background dark:bg-foreground text-foreground dark:text-background"
+                  value="title.desc"
+                >
                   Title (Z-A)
                 </option>
               </select>
@@ -220,21 +230,24 @@ export default function FilterButton({ genres }: FilterButtonProps) {
 
             {/* Genre */}
             <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">
+              <label className="block text-sm font-medium mb-2 text-gray-600 dark:text-gray-300">
                 Genre
               </label>
               <select
                 value={selectedGenre}
                 onChange={handleGenreChange}
-                className="w-full bg-cyan-900/30 text-white px-3 py-2 rounded-lg 
+                className="w-full bg-cyan-900 dark:bg-cyan-900/30 text-white px-3 py-2 rounded-lg 
                          border border-cyan-800 hover:cursor-pointer focus:border-cyan-500 focus:outline-none"
               >
-                <option className="bg-background" value="">
+                <option
+                  className="bg-background dark:bg-foreground text-foreground dark:text-background"
+                  value=""
+                >
                   All Genres
                 </option>
                 {genres.map((genre) => (
                   <option
-                    className="bg-background"
+                    className="bg-background dark:bg-foreground text-foreground dark:text-background"
                     key={genre.id}
                     value={genre.id.toString()}
                   >
@@ -246,21 +259,24 @@ export default function FilterButton({ genres }: FilterButtonProps) {
 
             {/* Year */}
             <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">
+              <label className="block text-sm font-medium mb-2 text-gray-600 dark:text-gray-300">
                 Release Year
               </label>
               <select
                 value={year}
                 onChange={handleYearChange}
-                className="w-full bg-cyan-900/30 text-white px-3 py-2 rounded-lg 
+                className="w-full bg-cyan-900 dark:bg-cyan-900/30 text-white px-3 py-2 rounded-lg 
                          border border-cyan-800 hover:cursor-pointer focus:border-cyan-500 focus:outline-none"
               >
-                <option className="bg-background" value="">
+                <option
+                  className="bg-background dark:bg-foreground text-foreground dark:text-background"
+                  value=""
+                >
                   All Years
                 </option>
                 {years.map((y) => (
                   <option
-                    className="bg-background"
+                    className="bg-background dark:bg-foreground text-foreground dark:text-background"
                     key={y}
                     value={y.toString()}
                   >
@@ -273,7 +289,10 @@ export default function FilterButton({ genres }: FilterButtonProps) {
 
           {/* Footer Actions */}
           <div className="w-full justify-end flex gap-2 p-4 border-t border-gray-700">
-            <Button onClick={resetFilters} className="flex-1 bg-cyan-900/30">
+            <Button
+              onClick={resetFilters}
+              className="flex-1 bg-cyan-900 dark:bg-cyan-900/30"
+            >
               Reset
             </Button>
             <Button onClick={applyFilters}>Apply Filters</Button>

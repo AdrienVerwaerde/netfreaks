@@ -8,7 +8,7 @@ export default function FavoritesPage() {
   const { favorites } = useFavorites();
 
   return (
-    <main className="pt-6 bg-background dark:bg-foreground h-[90vh]">
+    <main className="pt-6 bg-background dark:bg-foreground">
       <section className="mb-12 w-full px-6 md:px-12">
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-4">

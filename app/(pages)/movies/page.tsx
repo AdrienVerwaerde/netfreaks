@@ -124,7 +124,7 @@ export default async function page({ searchParams }: PageProps) {
           {hasActiveFilters && (
             <div className="flex flex-wrap gap-2 mb-4">
               {params.sort_by && params.sort_by !== "popularity.desc" && (
-                <span className="px-3 py-1 bg-cyan-900/50 rounded-full text-sm border border-cyan-700">
+                <span className="px-3 py-1 bg-cyan-900 dark:bg-cyan-900/30 text-background rounded-full text-sm border border-cyan-700">
                   Sort:{" "}
                   {params.sort_by
                     .replace("_", " ")
@@ -133,7 +133,7 @@ export default async function page({ searchParams }: PageProps) {
                 </span>
               )}
               {params.genre && (
-                <span className="px-3 py-1 bg-cyan-900/50 rounded-full text-sm border border-cyan-700">
+                <span className="px-3 py-1 bg-cyan-900 dark:bg-cyan-900/30 rounded-full text-sm text-background  border border-cyan-700">
                   Genre:{" "}
                   {
                     genresData.genres.find(
@@ -143,7 +143,7 @@ export default async function page({ searchParams }: PageProps) {
                 </span>
               )}
               {params.year && (
-                <span className="px-3 py-1 bg-cyan-900/50 rounded-full text-sm border border-cyan-700">
+                <span className="px-3 py-1 bg-cyan-900 dark:bg-cyan-900/30 rounded-full text-sm  border border-cyan-700">
                   Year: {params.year}
                 </span>
               )}
